@@ -29,7 +29,7 @@ pub struct S {
     pub menu: Option<Menu>,
     pub theme: theme::Choice,
     pub drop_hover: bool,
-    /// The popup with the sample scenes.
+    /// The popup with the samples.
     pub samples_open: bool,
     pub logo_white: rune::Pixels,
     pub logo_black: rune::Pixels,
@@ -48,7 +48,7 @@ pub struct S {
     pub all_menu: Option<String>,
     pub about: about::About,
     pub app_menu: app_menu::AppMenu,
-    /// The pictures of the known sample scenes, in the order of `KNOWN_SAMPLES`.
+    /// The pictures of the known samples, in the order of `KNOWN_SAMPLES`.
     pub thumbs: Vec<rune::Pixels>,
 }
 

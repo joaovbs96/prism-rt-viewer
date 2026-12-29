@@ -212,7 +212,7 @@ pub fn open_menu(p: &Pal, has_file: bool, has_samples: bool) -> El {
     } else {
         reload
     };
-    let sample = item("open-menu-sample", SAMPLES, "Open sample scene…", String::new(), has_samples);
+    let sample = item("open-menu-sample", SAMPLES, "Open sample…", String::new(), has_samples);
     let sample = if has_samples {
         sample.on_press(|s: &mut S, _: &mut Tx| {
             s.menu = None;

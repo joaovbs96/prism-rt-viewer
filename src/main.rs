@@ -58,13 +58,14 @@ pub(crate) const VERSION: &str = match option_env!("PRISM_VERSION") {
     None => env!("CARGO_PKG_VERSION"),
 };
 
-/// The sample scenes that have a name and a picture here: file, name on the card, picture; in the cards' order.
+/// The samples that have a name and a picture here: file (scene or material), name on the card, picture; in the order
+/// of the cards.
 const KNOWN_SAMPLES: [(&str, &str, &[u8]); 8] = [
     ("InOneWeekend.usda", "In One Weekend", include_bytes!("../assets/samples/InOneWeekend.png")),
     ("CornellBox.usda", "Cornell Box", include_bytes!("../assets/samples/CornellBox.png")),
     ("BackdropWalls.usda", "Backdrop Walls", include_bytes!("../assets/samples/BackdropWalls.png")),
     ("BackdropToys.usda", "Backdrop Toys", include_bytes!("../assets/samples/BackdropToys.png")),
-    ("ShaderballCarPaint.usda", "Car Paint Shaderball", include_bytes!("../assets/samples/ShaderballCarPaint.png")),
+    ("open_pbr_car_paint.mtlx", "Car Paint", include_bytes!("../assets/samples/open_pbr_car_paint.png")),
     ("GlassMugOfBeads.usda", "Glass Mug of Beads", include_bytes!("../assets/samples/GlassMugOfBeads.png")),
     ("YarnSpiral.usda", "Yarn Spiral", include_bytes!("../assets/samples/YarnSpiral.png")),
     ("Cloud.usda", "Cloud", include_bytes!("../assets/samples/Cloud.png")),

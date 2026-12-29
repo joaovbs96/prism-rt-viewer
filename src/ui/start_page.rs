@@ -1,4 +1,4 @@
-//! The page of a window without a file, and the cards of the sample scenes.
+//! The page of a window without a file, and the cards of the samples.
 
 use crate::app::app;
 use crate::app_menu;
@@ -30,7 +30,7 @@ fn card_grid_size(count: usize, width: f32) -> (f32, f32) {
     (span(columns, CARD.0), span(rows, CARD.1))
 }
 
-/// The sample scenes with their pictures, on the start page and in their popup.
+/// The samples with their pictures, on the start page and in their popup.
 fn sample_cards(s: &S, p: &Pal, samples: &[Sample], width: f32) -> El {
     let mut grid = col().key("samples").gap(CARD_GAP).items_center();
     let columns = card_columns(samples.len(), width);
@@ -46,7 +46,7 @@ fn sample_cards(s: &S, p: &Pal, samples: &[Sample], width: f32) -> El {
                 col()
                     .key(format!("sample-{}", r * columns + i))
                     .role("button")
-                    .label(format!("Open the sample scene {}", sample.name))
+                    .label(format!("Open the sample {}", sample.name))
                     .focusable(true)
                     .size(CARD.0, CARD.1)
                     .items_center()
@@ -79,18 +79,17 @@ pub fn samples_popup(s: &S, p: &Pal, samples: &[Sample], window: (f32, f32)) -> 
         .child(sample_cards(s, p, samples, window.0));
     let dialog = popup(p, "samples-popup", 10.0)
         .role("dialog")
-        .label("Open a sample scene")
+        .label("Open a sample")
         .modal(true, |s: &mut S| s.samples_open = false)
         .padding(16.0)
         .gap(12.0)
-        .child(
-            row()
-                .gap(24.0)
-                .center_y()
-                .justify_between()
-                .child(bold("Open a sample scene", 13.0, p))
-                .child(icon_button(p, "samples-close", "Close", CLOSE, |s: &mut S, _| s.samples_open = false)),
-        )
+        .child(row().gap(24.0).center_y().justify_between().child(bold("Open a sample", 13.0, p)).child(icon_button(
+            p,
+            "samples-close",
+            "Close",
+            CLOSE,
+            |s: &mut S, _| s.samples_open = false,
+        )))
         .child(cards);
     over_window(p, "samples-backdrop", HEADER_H, dialog)
 }
@@ -140,7 +139,7 @@ pub fn empty_state(s: &S, p: &Pal, error: Option<&str>, hover: bool, samples: &[
                 .gap(12.0)
                 .center_y()
                 .child(line())
-                .child(muted("or try one of the sample scenes", 12.0, p))
+                .child(muted("or try one of the samples", 12.0, p))
                 .child(line()),
         );
         page = page.child(sample_cards(s, p, samples, window.0));

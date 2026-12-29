@@ -16,14 +16,14 @@ The icons are outline icons from Tabler Icons 3.61.0 (MIT License, Copyright (c)
 
 The logos and the program's icon are PrismRT's, the project's own work.
 
-The sample pictures in assets/samples are PrismRT renders of the sample scenes of
+The sample pictures in assets/samples are PrismRT renders of the samples of
 PrismRT (https://github.com/joaovbs96/prism-rt), copyright 2025-2026 João Vítor Silva,
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 InOneWeekend.png shows a scene after the final scene of "Ray Tracing in One Weekend"
 by Peter Shirley (https://raytracing.github.io/).
 
-ShaderballCarPaint.png shows the Standard Shader Ball of the USD Working Group's
+open_pbr_car_paint.png shows the Standard Shader Ball of the USD Working Group's
 assets (https://github.com/usd-wg/assets/tree/main/full_assets/StandardShaderBall):
 geometry and textures by Chris Rydalch, specification and validation by
 André Mazzone, original scene by Thomas Anagnostou, CC BY 4.0.
