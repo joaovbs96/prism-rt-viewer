@@ -1,0 +1,29 @@
+PrismRT Viewer
+Copyright 2025-2026 João Vítor Silva
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+PrismRT Viewer is a front end for PrismRT (https://github.com/joaovbs96/prism-rt).
+It runs PrismRT's Hydra delegate in a separate process.
+
+The user interface uses Rune (https://github.com/anomalyco/rune), MIT License,
+Copyright (c) 2026 Anomaly. Rune brings the fonts Inter and IBM Plex Mono, SIL Open
+Font License 1.1. The licences of Rune, the fonts and the other libraries are in the
+licenses folder of the viewer's package; tools/third_party_notices.py collects them.
+
+The icons are outline icons from Tabler Icons 3.61.0 (MIT License, Copyright (c)
+2020-2026 Paweł Kuna, see assets/tabler-icons/LICENSE).
+
+The logos and the program's icon are PrismRT's, the project's own work.
+
+The sample pictures in assets/samples are PrismRT renders of the sample scenes of
+PrismRT (https://github.com/joaovbs96/prism-rt), copyright 2025-2026 João Vítor Silva,
+licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+InOneWeekend.png shows a scene after the final scene of "Ray Tracing in One Weekend"
+by Peter Shirley (https://raytracing.github.io/).
+
+ShaderballCarPaint.png shows the Standard Shader Ball of the USD Working Group's
+assets (https://github.com/usd-wg/assets/tree/main/full_assets/StandardShaderBall):
+geometry and textures by Chris Rydalch, specification and validation by
+André Mazzone, original scene by Thomas Anagnostou, CC BY 4.0.

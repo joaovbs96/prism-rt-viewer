@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The file types of the desktop entry that shared-mime-info does not define. -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/vnd.usd">
+    <comment>USD scene</comment>
+    <generic-icon name="image-x-generic"/>
+    <glob pattern="*.usd"/>
+  </mime-type>
+  <mime-type type="model/vnd.usda">
+    <comment>USD scene (text)</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="image-x-generic"/>
+    <glob pattern="*.usda"/>
+  </mime-type>
+  <mime-type type="application/vnd.usdc">
+    <comment>USD scene (binary)</comment>
+    <generic-icon name="image-x-generic"/>
+    <glob pattern="*.usdc"/>
+  </mime-type>
+  <mime-type type="model/vnd.usdz+zip">
+    <comment>USD scene (package)</comment>
+    <sub-class-of type="application/zip"/>
+    <generic-icon name="image-x-generic"/>
+    <glob pattern="*.usdz"/>
+  </mime-type>
+  <mime-type type="application/x-materialx+xml">
+    <comment>MaterialX document</comment>
+    <sub-class-of type="application/xml"/>
+    <generic-icon name="image-x-generic"/>
+    <glob pattern="*.mtlx"/>
+  </mime-type>
+</mime-info>

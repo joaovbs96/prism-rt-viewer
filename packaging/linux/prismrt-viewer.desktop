@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=PrismRT Viewer
+Comment=View USD, pbrt, Mitsuba and MaterialX files with PrismRT
+Exec=prismrt-viewer %f
+Icon=prismrt-viewer
+StartupWMClass=prismrt-viewer
+Terminal=false
+Categories=Graphics;3DGraphics;Viewer;
+MimeType=application/vnd.usd;model/vnd.usda;application/vnd.usdc;model/vnd.usdz+zip;application/x-materialx+xml;model/mtl;

@@ -1,0 +1,45 @@
+name: CI
+
+# Runs the tests on each system. They need no PrismRT and no graphics card.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RUSTUP_TOOLCHAIN: 1.99.1 # as in PrismRT's tools/deps.json
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: Test on ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            runs-on: windows-2022
+          - name: Linux
+            runs-on: ubuntu-24.04
+          - name: macOS
+            runs-on: macos-26
+    runs-on: ${{ matrix.runs-on }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rustfmt --no-self-update
+      - name: Check the format
+        run: cargo fmt --check
+      - name: Test
+        run: cargo test --locked

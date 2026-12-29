@@ -1,0 +1,46 @@
+[package]
+name = "prismrt-viewer"
+version = "1.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "A small desktop viewer for PrismRT"
+license = "Apache-2.0"
+homepage = "https://github.com/joaovbs96/prism-rt"
+repository = "https://github.com/joaovbs96/prism-rt-viewer"
+publish = false
+
+[workspace.dependencies]
+# hydra-viewport-ipc runs the host and shows its frames. The host is built from the same commit.
+hydra-viewport-ipc-rune = { git = "https://github.com/joaovbs96/hydra-viewport-ipc", rev = "d4f94f952e55dd7bdc98610f7a58d5e1718ce267" }
+
+[dependencies]
+# Rune has no releases: this is one revision of its `dev` branch, the one of the library above.
+rune = { git = "https://github.com/anomalyco/rune", rev = "0dec4efcb3ea2f101bf4a6f3124228cd5d084fc7", features = ["native-file-dialog"] }
+hydra-viewport-ipc-rune = { workspace = true }
+serde_json = "1"
+png = "0.17"
+unicode-ident = "1"
+
+[dev-dependencies]
+# With its stand-in for the host.
+hydra-viewport-ipc-rune = { workspace = true, features = ["testing"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Console",
+    "Win32_System_Threading",
+    "Win32_System_JobObjects",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+    "Win32_Storage_Xps",
+] }
+
+[profile.release]
+# Function names and lines for backtraces and crash dumps.
+debug = 1
